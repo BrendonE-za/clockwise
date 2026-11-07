@@ -13,6 +13,7 @@
   <div class="top"><img src="icon.png" alt=""><b>ClockWise</b><nav><a href="privacy.html">Privacy</a><a href="delete.html">Delete account</a></nav></div>
 
   <div class="card hide" id="confirmed"><p class="ok">Your email is confirmed.</p><p>Go back to the ClockWise app and sign in with your email and password.</p></div>
+  <div class="card hide" id="refBox"><p class="ok">Someone recommended ClockWise to you.</p><p>Try it free for 7 days. When you set up your workplace in the app, tap “Got a code from someone who recommended ClockWise?” and enter <b id="refCode" style="letter-spacing:.1em"></b>.</p></div>
   <div class="card hide" id="linkErr"><p><b>That link didn’t work.</b></p><p class="muted" id="linkWhy"></p></div>
 
   <h1>Staff clock-in, tasks and payslips</h1>
@@ -35,6 +36,9 @@ const err = H.get('error_description') || Q.get('error_description');
 if (H.get('type') === 'recovery' || Q.get('type') === 'recovery') location.replace('reset.html' + location.search + location.hash);
 else if (err) { document.getElementById('linkWhy').textContent = err.replace(/\+/g, ' '); document.getElementById('linkErr').classList.remove('hide'); history.replaceState(null, '', location.pathname); }
 else if (H.get('access_token') || Q.get('code') || Q.get('token_hash')) { document.getElementById('confirmed').classList.remove('hide'); history.replaceState(null, '', location.pathname); }
+// Recommend ClockWise links (?ref=CODE): show the code to type in the app. Only letters and digits are shown.
+const ref = (Q.get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+if (ref) { document.getElementById('refCode').textContent = ref; document.getElementById('refBox').classList.remove('hide'); }
 </script>
 </body>
 </html>
